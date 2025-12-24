@@ -1,0 +1,49 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(7, 60px);
+    gap: 8px;
+    margin: 20px;
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    background-color: #1e3a8a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s ease-out;
+}
+
+.cell.win {
+    outline: 4px solid gold;
+    box-shadow: 0 0 15px gold;
+    transform: scale(1.05);
+}
+
+.token {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.token.fall {
+    animation: drop 0.35s ease-out forwards;
+}
+
+@keyframes drop {
+    from {
+        transform: translateY(-200px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
